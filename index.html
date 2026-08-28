@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trouver Ma Voie — Portfolio Projet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script>
+    tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}}
+  </script>
+ 
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b" style="background:var(--nav-bg);border-color:transparent">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg abg flex items-center justify-center"><i data-lucide="map-pin" class="w-4 h-4" style="color:var(--bg)"></i></div>
+      <span class="font-semibold text-lg tracking-tight tp">TrouverMaVoie</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="#apropos" class="text-sm ts hover:tp transition-colors">À propos</a>
+      <a href="#probleme" class="text-sm ts hover:tp transition-colors">Problème</a>
+      <a href="#solution" class="text-sm ts hover:tp transition-colors">Solution</a>
+      <a href="#features" class="text-sm ts hover:tp transition-colors">Fonctionnalités</a>
+      <a href="#innovation" class="text-sm ts hover:tp transition-colors">Innovation</a>
+      <a href="#monetisation" class="text-sm ts hover:tp transition-colors">Monétisation</a>
+      <a href="#technique" class="text-sm ts hover:tp transition-colors">Technique</a>
+      <button onclick="openModal()" class="text-sm at hover:ats transition-colors cursor-pointer bg-transparent border-none font-medium">Contact</button>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="themeToggle" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-[var(--accent-soft)] transition-colors"><i data-lucide="moon" class="w-4 h-4 ts" id="themeIcon"></i></button>
+      <button onclick="openModal()" class="hidden sm:inline-flex btn-m text-sm"><i data-lucide="handshake" class="w-4 h-4"></i>Partenaire</button>
+      <button id="mobBtn" class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center hover:bg-[var(--accent-soft)]"><i data-lucide="menu" class="w-5 h-5 tp"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobMenu" class="mm fixed inset-0 z-50 flex flex-col items-center justify-center gap-5" style="background:var(--mob-bg);backdrop-filter:blur(16px)">
+  <button id="mobClose" class="absolute top-5 right-6 w-9 h-9 rounded-full flex items-center justify-center hover:bg-[var(--accent-soft)]"><i data-lucide="x" class="w-5 h-5 tp"></i></button>
+  <a href="#apropos" class="text-xl font-medium tp ml">À propos</a>
+  <a href="#probleme" class="text-xl font-medium tp ml">Problème</a>
+  <a href="#solution" class="text-xl font-medium tp ml">Solution</a>
+  <a href="#features" class="text-xl font-medium tp ml">Fonctionnalités</a>
+  <a href="#innovation" class="text-xl font-medium tp ml">Innovation</a>
+  <a href="#monetisation" class="text-xl font-medium tp ml">Monétisation</a>
+  <a href="#technique" class="text-xl font-medium tp ml">Technique</a>
+  <button onclick="openModal();closeMob()" class="text-xl font-medium at bg-transparent border-none cursor-pointer ml">Contact</button>
+  <button onclick="openModal();closeMob()" class="mt-4 btn-m ml">Devenir Partenaire</button>
+</div>
+
+<!-- MODAL CONTACT -->
+<div id="modal" class="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="flex items-center justify-between px-6 py-4" style="border-bottom:1px solid var(--border)">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg abg flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5" style="color:var(--bg)"></i></div>
+        <span class="font-medium text-sm tp">Nous contacter</span>
+      </div>
+      <button onclick="closeModal()" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--accent-soft)] transition-colors cursor-pointer bg-transparent border-none"><i data-lucide="x" class="w-4 h-4 ts"></i></button>
+    </div>
+    <div class="modal-scroll p-6 sm:p-8">
+      <p class="ts text-sm mb-6">Que vous soyez développeur, investisseur, acteur du tourisme ou collectivité — je suis ouverte à toute collaboration.</p>
+      <div class="grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3">
+          <form id="contactForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="fl" for="name">Nom *</label><input type="text" id="name" class="fi" placeholder="Votre nom" required></div>
+              <div><label class="fl" for="email">Email *</label><input type="email" id="email" class="fi" placeholder="vous@exemple.com" required></div>
+            </div>
+            <div><label class="fl" for="subject">Sujet *</label>
+              <select id="subject" class="fi" required style="cursor:pointer">
+                <option value="" disabled selected>Choisissez un sujet</option>
+                <option value="technique">Partenariat technique</option>
+                <option value="financier">Partenariat financier</option>
+                <option value="b2b">Collaboration B2B</option>
+                <option value="presse">Presse / média</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div><label class="fl" for="org">Organisation</label><input type="text" id="org" class="fi" placeholder="Nom de votre structure"></div>
+            <div><label class="fl" for="msg">Message *</label><textarea id="msg" class="fi" rows="5" placeholder="Décrivez votre intérêt pour Trouver Ma Voie..." required style="resize:vertical;min-height:120px"></textarea></div>
+            <div class="flex items-center gap-4"><button type="submit" class="btn-m"><i data-lucide="send" class="w-4 h-4"></i>Envoyer le message</button><span class="text-xs tm">Réponse sous 48h</span></div>
+          </form>
+          <div id="successMsg" class="hidden mt-6 p-4 rounded-xl text-sm text-center" style="background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent-text)">
+            <div class="flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5"></i><strong>Merci pour votre message !</strong></div>
+            <p class="text-xs mt-1" style="opacity:.7">Je vous répondrai dans les plus brefs délais.</p>
+          </div>
+        </div>
+        <div class="lg:col-span-2 space-y-4">
+          <div class="cs p-5 flex items-center gap-4"><div class="ib"><i data-lucide="user" class="w-5 h-5 at"></i></div><div><h4 class="text-sm font-medium tp">Porteuse du projet</h4><p class="text-sm ts">Rafaramamonjy Ezaka Finoana</p></div></div>
+          <div class="cs p-5 flex items-center gap-4"><div class="ib"><i data-lucide="school" class="w-5 h-5 at"></i></div><div><h4 class="text-sm font-medium tp">Formation</h4><p class="text-sm ts">Passerelles Numériques Madagascar</p></div></div>
+          <div class="cs p-5 flex items-center gap-4"><div class="ib"><i data-lucide="map-pin" class="w-5 h-5 at"></i></div><div><h4 class="text-sm font-medium tp">Localisation</h4><p class="text-sm ts">Antananarivo, Madagascar</p></div></div>
+          <div class="cs p-5 flex items-center gap-4"><div class="ib"><i data-lucide="mail" class="w-5 h-5 at"></i></div><div><h4 class="text-sm font-medium tp">Email</h4><p class="text-sm at">fyhramamonjy@gmail.com</p></div></div>
+          <div class="cs p-5 flex items-center gap-4"><div class="ib"><i data-lucide="github" class="w-5 h-5 at"></i></div><div><h4 class="text-sm font-medium tp">Code source</h4><p class="text-sm at">github.com/trouvermavoie</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center px-6 pt-16">
+  <div class="max-w-5xl mx-auto text-center">
+    <div class="afiu" style="animation-delay:.1s"><span class="tag mb-8 inline-flex"><span class="w-2 h-2 rounded-full abg" style="animation:pulse 2s infinite"></span>Projet Numérique — Antananarivo</span></div>
+    <h1 class="text-5xl sm:text-6xl lg:text-8xl font-medium tracking-tight leading-[.95] mb-6 afiu tp" style="animation-delay:.2s">Trouver<br><span class="gh">Ma Voie</span></h1>
+    <p class="text-lg sm:text-xl ts max-w-2xl mx-auto mb-10 leading-relaxed afiu" style="animation-delay:.35s">L'application qui guide chaque voyageur et touriste à <strong class="tp">Antananarivo</strong> vers la bonne ligne de bus — avec la route, les arrêts et le tarif en un clic.</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 afiu" style="animation-delay:.5s">
+      <a href="#solution" class="btn-m"><i data-lucide="play" class="w-4 h-4"></i>Découvrir le projet</a>
+      <button onclick="openModal()" class="btn-g"><i data-lucide="handshake" class="w-4 h-4"></i>Devenir partenaire</button>
+    </div>
+    <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto afiu" style="animation-delay:.65s">
+      <div class="cs p-4 text-center"><div class="text-2xl sm:text-3xl font-semibold" style="color:var(--stat)" data-count="5">0</div><div class="text-xs tm mt-1">Lignes référencées</div></div>
+      <div class="cs p-4 text-center"><div class="text-2xl sm:text-3xl font-semibold atl" data-count="6">0</div><div class="text-xs tm mt-1">Arrêts cartographiés</div></div>
+      <div class="cs p-4 text-center"><div class="text-2xl sm:text-3xl font-semibold" style="color:#f59e0b" data-count="3">0</div><div class="text-xs tm mt-1">Langues supportées</div></div>
+      <div class="cs p-4 text-center"><div class="text-2xl sm:text-3xl font-semibold" style="color:#06b6d4" data-count="3">0</div><div class="text-xs tm mt-1">Thèmes visuels</div></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 af"><div class="w-6 h-10 rounded-full border-2 flex justify-center pt-2" style="border-color:var(--border)"><div class="w-1 h-2.5 rounded-full" style="background:var(--accent);opacity:.5;animation:bounce 2s infinite"></div></div></div>
+</section>
+
+<!-- À PROPOS — même layout que Solution -->
+<section id="apropos" class="py-28 px-6 sb">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Gauche : texte -->
+      <div class="ros">
+        <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">À propos</span>
+        <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-6 leading-tight tp">La personne derrière <span class="gh">le projet</span></h2>
+        <p class="text-lg leading-relaxed mb-6 ts">
+          Je suis <strong class="tp">Rafaramamonjy Ezaka Finoana</strong>, étudiante en classe préparatoire en informatique au sein de <strong class="tp">Passerelles Numériques Madagascar</strong>. Passionnée par les technologies du numérique et leur impact sur le quotidien des Malgaches.
+        </p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="ib mt-0.5"><i data-lucide="code-2" class="w-4 h-4 at"></i></div>
+            <div>
+              <h4 class="font-medium text-sm tp">Un des projets finis</h4>
+              <p class="tm text-sm">Trouver Ma Voie est né d'un constat simple : chaque jour à Tana, des milliers de personnes perdent du temps à chercher la bonne ligne de bus.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="ib mt-0.5" style="background:rgba(6,182,212,.06)"><i data-lucide="heart" class="w-4 h-4" style="color:#06b6d4"></i></div>
+            <div>
+              <h4 class="font-medium text-sm tp">Conviction</h4>
+              <p class="tm text-sm">La technologie doit répondre aux besoins réels de la population, pas l'inverse.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="ib mt-0.5" style="background:rgba(245,158,11,.06)"><i data-lucide="graduation-cap" class="w-4 h-4" style="color:#f59e0b"></i></div>
+            <div>
+              <h4 class="font-medium text-sm tp">Formation</h4>
+              <p class="tm text-sm">Passerelles Numériques forme de jeunes talents aux métiers du numérique à travers une pédagogie alternée entre projet et théorie.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Droite : photo (même style que screenshot) -->
+      <div class="ros" style="transition-delay:.2s">
+        <div class="sc aspect-[3/4] max-w-xs mx-auto">
+          <!-- REMPLACEZ src par votre vraie photo -->
+          <img src="images/Hero.jpg" alt="Rafaramamonjy Ezaka Finoana" loading="lazy">
+          <div class="absolute bottom-0 left-0 right-0 p-4" style="background:linear-gradient(to top,rgba(0,0,0,.7),transparent)">
+            <span class="text-sm font-medium text-white">Rafaramamonjy Ezaka Finoana</span>
+            <br><span class="text-xs" style="color:var(--accent-light)">Passerelles Numériques Madagascar</span>
+          </div>
+        </div>
+        <!-- Badges sous la photo -->
+        <div class="flex flex-wrap justify-center gap-2 mt-4">
+          <span class="tb">HTML / CSS</span>
+          <span class="tb">JavaScript</span>
+          <span class="tb">Node.js</span>
+          <span class="tb">MySQL</span>
+          <span class="tb">API REST</span>
+          <span class="tb">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈME -->
+<section id="probleme" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block" style="color:#ef4444">Le Constat</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-4 tp">Un réseau de bus <span style="color:#ef4444">opaque</span> pour des millions de voyageurs</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="ros card p-8" style="transition-delay:.1s"><div class="ib mb-5" style="background:rgba(239,68,68,.06)"><i data-lucide="help-circle" class="w-5 h-5" style="color:#ef4444"></i></div><h3 class="text-lg font-medium mb-3 tp">Quelle ligne prendre ?</h3><p class="text-sm leading-relaxed ts">À Antananarivo, aucun plan officiel des lignes de bus n'existe. Les voyageurs, surtout les touristes, se perdent et demandent constamment leur chemin dans les rues.</p></div>
+      <div class="ros card p-8" style="transition-delay:.2s"><div class="ib mb-5" style="background:rgba(245,158,11,.06)"><i data-lucide="coins" class="w-5 h-5" style="color:#f59e0b"></i></div><h3 class="text-lg font-medium mb-3 tp">Tarifs imprévisibles</h3><p class="text-sm leading-relaxed ts">Les prix varient selon les lignes et l'urbanisation alors si on devait aller dans les suburbains, le tarif est différent de l'urbain.</p></div>
+      <div class="ros card p-8" style="transition-delay:.3s"><div class="ib mb-5" style="background:rgba(6,182,212,.06)"><i data-lucide="map" class="w-5 h-5" style="color:#06b6d4"></i></div><h3 class="text-lg font-medium mb-3 tp">Itinéraires inconnus</h3><p class="text-sm leading-relaxed ts">Les arrêts ne sont pas signalés. Même les locaux ignorent le trajet exact de certaines lignes. Résultat : temps perdu, stress, mauvaises expériences touristiques.</p></div>
+    </div>
+    <div class="ros mt-10 cs p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 border-l-4" style="border-left-color:#ef4444;transition-delay:.4s">
+      <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(239,68,68,.06)"><i data-lucide="alert-triangle" class="w-7 h-7" style="color:#ef4444"></i></div>
+      <div><h4 class="font-medium mb-1 tp">Impact économique réel</h4><p class="text-sm leading-relaxed ts">Chaque jour, des milliers de personnes perdent en moyenne <strong class="tp">30 minutes</strong> à chercher la bonne ligne. Ce temps perdu représente un coût estimé à <strong class="tp">des millions d'ariary par an</strong> pour l'économie informelle de la capitale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="py-28 px-6 sb">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="ros">
+        <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">La Solution</span>
+        <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-6 leading-tight tp">Trouver Ma Voie :<br><span class="gh">Votre GPS de bus</span></h2>
+        <p class="text-lg leading-relaxed mb-8 ts">Une application web mobile-first qui permet à tout voyageur de saisir son point de départ et sa destination, puis obtient instantanément la ligne de bus idéale, le tracé complet sur carte, la liste des arrêts et le tarif exact.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4"><div class="ib mt-0.5"><i data-lucide="search" class="w-4 h-4 at"></i></div><div><h4 class="font-medium text-sm tp">Recherche intuitive</h4><p class="tm text-sm">Saisissez départ et destination, obtenez la ligne en 2 secondes</p></div></div>
+          <div class="flex items-start gap-4"><div class="ib mt-0.5" style="background:rgba(6,182,212,.06)"><i data-lucide="map-pin" class="w-4 h-4" style="color:#06b6d4"></i></div><div><h4 class="font-medium text-sm tp">Carte interactive</h4><p class="tm text-sm">Tracé complet, arrêts numérotés, zoom automatique, légende intégrée</p></div></div>
+          <div class="flex items-start gap-4"><div class="ib mt-0.5" style="background:rgba(245,158,11,.06)"><i data-lucide="wallet" class="w-4 h-4" style="color:#f59e0b"></i></div><div><h4 class="font-medium text-sm tp">Transparence des prix</h4><p class="tm text-sm">Chaque ligne affiche le tarif exact — fini les surprises</p></div></div>
+        </div>
+      </div>
+      <div class="ros" style="transition-delay:.2s">
+        <div class="sc aspect-[9/16] max-w-xs mx-auto">
+          <img src="images/Accueil.png" alt="Recherche" loading="lazy">
+          <div class="absolute bottom-0 left-0 right-0 p-4" style="background:linear-gradient(to top,rgba(0,0,0,.7),transparent)"><span class="text-xs atl">Écran d'accueil — Recherche de ligne</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="py-28 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">Aperçu</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight tp">L'application en <span class="gh">images</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="ros" style="transition-delay:.1s"><div class="sc aspect-[9/16]"><img src="images/Accueil.png" alt="Recherche" loading="lazy"></div><p class="text-center text-xs tm mt-3">Recherche de ligne</p></div>
+      <div class="ros" style="transition-delay:.2s"><div class="sc aspect-[9/16]"><img src="images/Carte.png" alt="Carte" loading="lazy"></div><p class="text-center text-xs tm mt-3">Carte interactive du trajet</p></div>
+      <div class="ros" style="transition-delay:.3s"><div class="sc aspect-[9/16]"><img src="images/dashboard.png" alt="Admin" loading="lazy"></div><p class="text-center text-xs tm mt-3">Tableau de bord admin</p></div>
+      <div class="ros" style="transition-delay:.4s"><div class="sc aspect-[9/16]"><img src="images/ligne.png" alt="Lignes" loading="lazy"></div><p class="text-center text-xs tm mt-3">Gestion des lignes</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONNALITÉS -->
+<section id="features" class="py-28 px-6 sb">
+  <div class="max-w-6xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">Fonctionnalités</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-4 tp">Conçu pour <span class="gh">l'utilisateur</span></h2>
+      <p class="ts max-w-xl mx-auto">Chaque fonctionnalité répond à un besoin réel identifié sur le terrain à Antananarivo.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="ros card fc p-6" style="transition-delay:.05s"><div class="ib mb-4"><i data-lucide="globe" class="w-5 h-5 at"></i></div><h3 class="font-medium mb-2 tp">Trilingue</h3><p class="text-sm leading-relaxed ts">Français, Malagasy et English — pour les locaux comme pour les touristes internationaux.</p></div>
+      <div class="ros card fc p-6" style="transition-delay:.1s"><div class="ib mb-4" style="background:rgba(6,182,212,.06)"><i data-lucide="sun-moon" class="w-5 h-5" style="color:#06b6d4"></i></div><h3 class="font-medium mb-2 tp">3 Thèmes</h3><p class="text-sm leading-relaxed ts">Mode clair, sombre ou système — l'interface s'adapte automatiquement aux préférences.</p></div>
+      <div class="ros card fc p-6" style="transition-delay:.15s"><div class="ib mb-4" style="background:rgba(245,158,11,.06)"><i data-lucide="map-pinned" class="w-5 h-5" style="color:#f59e0b"></i></div><h3 class="font-medium mb-2 tp">Carte détaillée</h3><p class="text-sm leading-relaxed ts">Marqueurs numérotés, départ/destination différenciés, légende intégrée, tracé complet.</p></div>
+      <div class="ros card fc p-6" style="transition-delay:.2s"><div class="ib mb-4" style="background:rgba(236,72,153,.06)"><i data-lucide="list-ordered" class="w-5 h-5" style="color:#ec4899"></i></div><h3 class="font-medium mb-2 tp">Liste des arrêts</h3><p class="text-sm leading-relaxed ts">Chaque arrêt cliquable avec zoom automatique sur la carte pour une navigation précise.</p></div>
+      <div class="ros card fc p-6" style="transition-delay:.25s"><div class="ib mb-4" style="background:rgba(168,85,247,.06)"><i data-lucide="banknote" class="w-5 h-5" style="color:#a855f7"></i></div><h3 class="font-medium mb-2 tp">Tarifs affichés</h3><p class="text-sm leading-relaxed ts">Prix et temps de trajet visibles avant même de monter — transparence totale.</p></div>
+      <div class="ros card fc p-6" style="transition-delay:.3s"><div class="ib mb-4" style="background:rgba(59,130,246,.06)"><i data-lucide="shield-check" class="w-5 h-5" style="color:#3b82f6"></i></div><h3 class="font-medium mb-2 tp">Panneau Admin</h3><p class="text-sm leading-relaxed ts">Dashboard complet : gestion des lignes, arrêts, statistiques de recherches et favoris.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+<section id="innovation" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">Innovation</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-4 tp">Pourquoi c'est <span class="gh">différent</span></h2>
+      <p class="ts max-w-2xl mx-auto">Trouver Ma Voie ne se contente pas de digitaliser l'existant — il crée ce qui n'existait pas.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="ros relative pl-14">
+        <div class="tl-l"></div>
+        <div class="relative mb-10"><div class="tl-d absolute -left-[35px] top-1"></div><h4 class="font-medium mb-1 tp">Réseau Digital de Tana</h4><p class="text-sm leading-relaxed ts">Une solution numérique pour le réseau de bus d'Antananarivo. Trouver Ma Voie cartographie et structure ces données.</p></div>
+        <div class="relative mb-10"><div class="tl-d absolute -left-[35px] top-1" style="background:var(--accent-light)"></div><h4 class="font-medium mb-1 tp">Adapté au contexte malgache</h4><p class="text-sm leading-relaxed ts">Trilingue (FR/MG/EN), données de prix en ariary, noms de quartiers en malagasy — pas un import de Google Maps, mais un outil pensé local.</p></div>
+        <div class="relative mb-10"><div class="tl-d absolute -left-[35px] top-1" style="background:#f59e0b"></div><h4 class="font-medium mb-1 tp">Zéro dépendance internet forte</h4><p class="text-sm leading-relaxed ts">Architecture légère qui fonctionne même avec une connexion faible — critique pour les utilisateurs malgaches.</p></div>
+        <div class="relative"><div class="tl-d absolute -left-[35px] top-1" style="background:#06b6d4"></div><h4 class="font-medium mb-1 tp">Évolutif par design</h4><p class="text-sm leading-relaxed ts">Le système d'administration permet d'ajouter des lignes, modifier les prix, changer les couleurs — sans toucher au code. Prêt pour d'autres villes.</p></div>
+      </div>
+      <div class="ros space-y-4" style="transition-delay:.2s">
+        <div class="cs p-6">
+          <h4 class="text-sm font-medium tm uppercase tracking-wide mb-4">Avant Trouver Ma Voie</h4>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm" style="color:var(--comp-text)"><i data-lucide="x-circle" class="w-4 h-4 xi"></i>Demander aux passants dans la rue</div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--comp-text)"><i data-lucide="x-circle" class="w-4 h-4 xi"></i>Monter au hasard et espérer le bon trajet</div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--comp-text)"><i data-lucide="x-circle" class="w-4 h-4 xi"></i>Tarifs découverts seulement à bord</div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--comp-text)"><i data-lucide="x-circle" class="w-4 h-4 xi"></i>Aucune information pour les touristes</div>
+            <div class="flex items-center gap-3 text-sm" style="color:var(--comp-text)"><i data-lucide="x-circle" class="w-4 h-4 xi"></i>Perte de temps quotidienne</div>
+          </div>
+        </div>
+        <div class="cs p-6 border-l-4" style="background:var(--comp-after-bg);border-left-color:var(--comp-after-bdr)">
+          <h4 class="text-sm font-medium uppercase tracking-wide mb-4" style="color:var(--comp-after-txt)">Après Trouver Ma Voie</h4>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 text-sm tp"><i data-lucide="check-circle-2" class="w-4 h-4 ci"></i>Recherche en 2 secondes, résultat précis</div>
+            <div class="flex items-center gap-3 text-sm tp"><i data-lucide="check-circle-2" class="w-4 h-4 ci"></i>Carte visuelle du trajet complet</div>
+            <div class="flex items-center gap-3 text-sm tp"><i data-lucide="check-circle-2" class="w-4 h-4 ci"></i>Prix affiché avant de monter</div>
+            <div class="flex items-center gap-3 text-sm tp"><i data-lucide="check-circle-2" class="w-4 h-4 ci"></i>Interface en 3 langues</div>
+            <div class="flex items-center gap-3 text-sm tp"><i data-lucide="check-circle-2" class="w-4 h-4 ci"></i>Gain de temps significatif chaque jour</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONÉTISATION -->
+<section id="monetisation" class="py-28 px-6 sb">
+  <div class="max-w-6xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block" style="color:#f59e0b">Modèle Économique</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-4 tp">Monétisation <span class="ghw">durable</span></h2>
+      <p class="ts max-w-2xl mx-auto">Un modèle freemium pensé pour le marché malgache, avec des revenus diversifiés et évolutifs.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+      <div class="ros cs p-6 text-center" style="transition-delay:.05s"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(245,158,11,.06)"><i data-lucide="megaphone" class="w-7 h-7" style="color:#f59e0b"></i></div><h4 class="font-medium text-sm mb-2 tp">Publicité ciblée</h4><p class="tm text-xs leading-relaxed">Bannières pour les commerces locaux le long des lignes</p><div class="mt-4 font-semibold text-lg" style="color:#f59e0b">40%</div><div class="text-xs tm">du revenu projeté</div></div>
+      <div class="ros cs p-6 text-center" style="transition-delay:.1s"><div class="ib mx-auto mb-4" style="width:56px;height:56px;border-radius:16px"><i data-lucide="crown" class="w-7 h-7 at"></i></div><h4 class="font-medium text-sm mb-2 tp">Premium</h4><p class="tm text-xs leading-relaxed">Favoris illimités, notifications, mode hors-ligne</p><div class="mt-4 font-semibold text-lg at">25%</div><div class="text-xs tm">du revenu projeté</div></div>
+      <div class="ros cs p-6 text-center" style="transition-delay:.15s"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(6,182,212,.06)"><i data-lucide="building-2" class="w-7 h-7" style="color:#06b6d4"></i></div><h4 class="font-medium text-sm mb-2 tp">B2B / Partenariats</h4><p class="tm text-xs leading-relaxed">Hôtels, agences de voyage, opérateurs touristiques</p><div class="mt-4 font-semibold text-lg" style="color:#06b6d4">20%</div><div class="text-xs tm">du revenu projeté</div></div>
+      <div class="ros cs p-6 text-center" style="transition-delay:.2s"><div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(168,85,247,.06)"><i data-lucide="data" class="w-7 h-7" style="color:#a855f7"></i></div><h4 class="font-medium text-sm mb-2 tp">Data & Analytics</h4><p class="tm text-xs leading-relaxed">Données de mobilité anonymisées pour les collectivités</p><div class="mt-4 font-semibold text-lg" style="color:#a855f7">15%</div><div class="text-xs tm">du revenu projeté</div></div>
+    </div>
+    <div class="ros grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <div class="cs p-8 flex flex-col"><h4 class="font-medium text-lg mb-1 tp">Gratuit</h4><p class="tm text-sm mb-6">Pour tous les voyageurs</p><div class="text-3xl font-semibold mb-6 tp">0 <span class="text-sm font-normal tm">Ar/mois</span></div><ul class="space-y-3 mb-8 flex-1"><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Recherche de lignes</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Carte interactive</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Tarifs et temps</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>3 favoris max</li><li class="flex items-center gap-2 text-sm tm"><i data-lucide="x" class="w-4 h-4 xi"></i>Publicité incluse</li></ul><button class="w-full py-3 rounded-full btn-g text-sm">Commencer</button></div>
+      <div class="cs p-8 flex flex-col relative border-2 abr"><div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-semibold" style="background:var(--accent);color:var(--bg)">Populaire</div><h4 class="font-medium text-lg mb-1 tp">Premium</h4><p class="tm text-sm mb-6">Voyageurs réguliers</p><div class="text-3xl font-semibold mb-6 tp">3 000 <span class="text-sm font-normal tm">Ar/mois</span></div><ul class="space-y-3 mb-8 flex-1"><li class="flex items-center gap-2 text-sm tp"><i data-lucide="check" class="w-4 h-4 ci"></i>Tout le Gratuit</li><li class="flex items-center gap-2 text-sm tp"><i data-lucide="check" class="w-4 h-4 ci"></i>Favoris illimités</li><li class="flex items-center gap-2 text-sm tp"><i data-lucide="check" class="w-4 h-4 ci"></i>Sans publicité</li><li class="flex items-center gap-2 text-sm tp"><i data-lucide="check" class="w-4 h-4 ci"></i>Notifications lignes</li><li class="flex items-center gap-2 text-sm tp"><i data-lucide="check" class="w-4 h-4 ci"></i>Mode hors-ligne</li></ul><button class="w-full py-3 rounded-full btn-m text-sm">S'abonner</button></div>
+      <div class="cs p-8 flex flex-col"><h4 class="font-medium text-lg mb-1 tp">Entreprise</h4><p class="tm text-sm mb-6">Hôtels, agences, mairies</p><div class="text-3xl font-semibold mb-6 tp">Sur <span class="text-sm font-normal tm">devis</span></div><ul class="space-y-3 mb-8 flex-1"><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>API d'intégration</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>White-label possible</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Dashboard analytics</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Données de mobilité</li><li class="flex items-center gap-2 text-sm ts"><i data-lucide="check" class="w-4 h-4 ci"></i>Support dédié</li></ul><button onclick="openModal()" class="w-full py-3 rounded-full btn-g text-sm">Nous contacter</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIQUE -->
+<section id="technique" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">Savoir-Faire Numérique</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight mb-4 tp">Apports <span class="ghc">techniques</span></h2>
+      <p class="ts max-w-2xl mx-auto">Ce projet mobilise un ensemble de compétences numériques modernes, appliquées à un problème réel.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="ros card p-6" style="transition-delay:.05s"><div class="ib mb-4" style="background:rgba(6,182,212,.06)"><i data-lucide="database" class="w-5 h-5" style="color:#06b6d4"></i></div><h4 class="font-medium mb-2 tp">Base de données MySQL</h4><p class="text-sm leading-relaxed ts">Conception de schéma relationnel, CRUD complet, persistance des paramètres admin, auto-création des tables.</p></div>
+      <div class="ros card p-6" style="transition-delay:.1s"><div class="ib mb-4"><i data-lucide="server" class="w-5 h-5 at"></i></div><h4 class="font-medium mb-2 tp">API RESTful</h4><p class="text-sm leading-relaxed ts">Endpoints structurés pour lignes, arrêts, paramètres et recherches. Architecture scalable et sécurisée.</p></div>
+      <div class="ros card p-6" style="transition-delay:.15s"><div class="ib mb-4" style="background:rgba(59,130,246,.06)"><i data-lucide="map" class="w-5 h-5" style="color:#3b82f6"></i></div><h4 class="font-medium mb-2 tp">Cartographie web</h4><p class="text-sm leading-relaxed ts">Intégration de cartes interactives avec marqueurs, polylines, popups, zoom programmatique et légende.</p></div>
+      <div class="ros card p-6" style="transition-delay:.2s"><div class="ib mb-4" style="background:rgba(168,85,247,.06)"><i data-lucide="languages" class="w-5 h-5" style="color:#a855f7"></i></div><h4 class="font-medium mb-2 tp">i18n / Multilingue</h4><p class="text-sm leading-relaxed ts">Système d'internationalisation complet avec changement de langue en temps réel sans rechargement.</p></div>
+      <div class="ros card p-6" style="transition-delay:.25s"><div class="ib mb-4" style="background:rgba(245,158,11,.06)"><i data-lucide="palette" class="w-5 h-5" style="color:#f59e0b"></i></div><h4 class="font-medium mb-2 tp">Thématisation dynamique</h4><p class="text-sm leading-relaxed ts">Moteur de thèmes avec variables CSS, choix de couleurs admin, mode clair/sombre/système.</p></div>
+      <div class="ros card p-6" style="transition-delay:.3s"><div class="ib mb-4" style="background:rgba(236,72,153,.06)"><i data-lucide="shield" class="w-5 h-5" style="color:#ec4899"></i></div><h4 class="font-medium mb-2 tp">Sécurité & Env</h4><p class="text-sm leading-relaxed ts">Variables d'environnement, séparation dev/prod, protection des identifiants, bonnes pratiques Git.</p></div>
+    </div>
+    <div class="ros mt-10 flex flex-wrap items-center justify-center gap-3">
+      <span class="tb">Node.js</span><span class="tb">MySQL</span><span class="tb">REST API</span><span class="tb">Leaflet / Maps</span><span class="tb">CSS Variables</span><span class="tb">i18n</span><span class="tb">Responsive Design</span><span class="tb">Dotenv</span><span class="tb">Git / GitHub</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="py-28 px-6 sb">
+  <div class="max-w-4xl mx-auto">
+    <div class="ros text-center mb-14">
+      <span class="text-xs font-medium tracking-widest uppercase mb-4 block at">Feuille de route</span>
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-tight tp">Prochaines <span class="gh">étapes</span></h2>
+    </div>
+    <div class="space-y-5">
+      <div class="ros cs p-6 flex flex-col sm:flex-row items-start gap-4 border-l-4 abr" style="transition-delay:.05s"><span class="tag flex-shrink-0">Phase 1 — Terminé</span><div><h4 class="font-medium mb-1 tp">MVP Fonctionnel</h4><p class="text-sm ts">Recherche de lignes, carte interactive, panneau admin, trilingue, thèmes. Déploiement initial.</p></div></div>
+      <div class="ros cs p-6 flex flex-col sm:flex-row items-start gap-4 border-l-4" style="border-left-color:var(--accent-light);transition-delay:.1s"><span class="tag flex-shrink-0">Phase 2 — En cours</span><div><h4 class="font-medium mb-1 tp">Enrichissement des données</h4><p class="text-sm ts">Ajouter 50+ lignes, couvrir tout Tana, intégrer les horaires de première/dernière course.</p></div></div>
+      <div class="ros cs p-6 flex flex-col sm:flex-row items-start gap-4 border-l-4" style="border-left-color:#f59e0b;transition-delay:.15s"><span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium" style="background:rgba(245,158,11,.06);color:#f59e0b;border:1px solid rgba(245,158,11,.15)">Phase 3 — Planifié</span><div><h4 class="font-medium mb-1 tp">Mobile natif & Monétisation</h4><p class="text-sm ts">App React Native, système d'abonnement, publicité ciblée, partenariats hôtels.</p></div></div>
+      <div class="ros cs p-6 flex flex-col sm:flex-row items-start gap-4 border-l-4" style="border-left-color:#06b6d4;transition-delay:.2s"><span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium" style="background:rgba(6,182,212,.06);color:#06b6d4;border:1px solid rgba(6,182,212,.15)">Phase 4 — Vision</span><div><h4 class="font-medium mb-1 tp">Expansion nationale</h4><p class="text-sm ts">Étendre à Toamasina, Antsirabe, Mahajanga. API ouverte pour les développeurs. Données de mobilité pour les collectivités.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 px-6">
+  <div class="max-w-2xl mx-auto text-center ros">
+    <div class="w-16 h-16 rounded-2xl abg flex items-center justify-center mx-auto mb-6"><i data-lucide="rocket" class="w-8 h-8" style="color:var(--bg)"></i></div>
+    <h2 class="text-3xl sm:text-4xl font-medium tracking-tight mb-4 tp">Rejoignez <span class="gh">l'aventure</span></h2>
+    <p class="ts mb-8">Trouver Ma Voie a besoin de <strong class="tp">partenaires techniques</strong> et <strong class="tp">financiers</strong> pour accélérer son développement.</p>
+    <button onclick="openModal()" class="btn-m"><i data-lucide="mail" class="w-4 h-4"></i>Nous contacter</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 px-6" style="border-top:1px solid var(--foot-bdr)">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded-lg abg flex items-center justify-center"><i data-lucide="map-pin" class="w-3.5 h-3.5" style="color:var(--bg)"></i></div><span class="font-medium text-sm tp">TrouverMaVoie</span><span class="text-xs tm">par Rafaramamonjy Ezaka Finoana</span></div>
+    <p class="text-xs tm">© 2026 — Passerelles Numériques Madagascar</p>
+  </div>
+</footer> 
+</body>
+</html>
